@@ -1,6 +1,8 @@
 'use client';
 
 import { FormEvent, useEffect, useMemo, useState } from 'react';
+import VisualImage from '@/components/media/VisualImage';
+import { getVisual, operationsVisual } from '@/content/visuals';
 import { LeadSubmissionError, submitLead, type LeadInput, type LeadIntent } from '@/services/leadService';
 
 type LeadFormErrors = Partial<Record<'name' | 'email' | 'message', string>>;
@@ -88,6 +90,7 @@ export default function ContactForm({ locale }: { locale: 'tr' | 'en' }) {
     [lead.intent, t.demoLabel, t.projectLabel],
   );
   const intentSummary = lead.intent === 'project' ? t.projectSummary : t.demoSummary;
+  const intentVisual = lead.intent === 'demo' ? getVisual('order-management') : operationsVisual;
 
   function validateLead(input: LeadInput): LeadFormErrors {
     const nextErrors: LeadFormErrors = {};
@@ -135,9 +138,19 @@ export default function ContactForm({ locale }: { locale: 'tr' | 'en' }) {
     <div className="contact-form-grid">
       <div>
         <div className="contact-intent-card">
-          <p>{t.intentTitle}</p>
-          <h2>{intentLabel}</h2>
-          <p>{intentSummary}</p>
+          <VisualImage
+            src={intentVisual.src}
+            alt=""
+            fill
+            loading="eager"
+            sizes="(max-width: 860px) 100vw, 45vw"
+            className="contact-intent-media"
+          />
+          <div className="contact-intent-content">
+            <p>{t.intentTitle}</p>
+            <h2>{intentLabel}</h2>
+            <p>{intentSummary}</p>
+          </div>
         </div>
       </div>
       <form onSubmit={onSubmit} noValidate className="contact-form">

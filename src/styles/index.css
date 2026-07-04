@@ -573,9 +573,11 @@ h2 {
 
 .sibling-list {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 8px;
   overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
 }
 
 .sibling-link {
@@ -722,11 +724,39 @@ h2 {
 
 .contact-intent-card {
   position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100%;
+  align-items: flex-end;
   overflow: hidden;
   padding: 30px;
 }
 
-.contact-intent-card > p:first-child,
+.contact-intent-card::before {
+  position: absolute;
+  z-index: 1;
+  content: "";
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(11 11 11 / 98%) 0%, rgb(11 11 11 / 88%) 45%, rgb(11 11 11 / 18%) 100%),
+    linear-gradient(0deg, rgb(11 11 11 / 72%) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.contact-intent-media {
+  z-index: 0;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(.95) contrast(1.08) brightness(1.05);
+}
+
+.contact-intent-content {
+  position: relative;
+  z-index: 2;
+  max-width: 72%;
+}
+
+.contact-intent-content > p:first-child,
 .intent-fieldset legend,
 .form-fields span {
   color: #aaa;
@@ -742,7 +772,7 @@ h2 {
   font-size: clamp(28px, 3vw, 42px);
 }
 
-.contact-intent-card > p:last-child {
+.contact-intent-content > p:last-child {
   margin-top: 18px;
   color: var(--muted);
   line-height: 1.7;
@@ -882,8 +912,8 @@ h2 {
   z-index: 1;
   content: "";
   background:
-    linear-gradient(90deg, rgb(11 11 11 / 100%) 0%, rgb(11 11 11 / 96%) 52%, rgb(11 11 11 / 44%) 100%),
-    linear-gradient(0deg, rgb(11 11 11 / 46%), rgb(11 11 11 / 46%));
+    linear-gradient(90deg, rgb(11 11 11 / 100%) 0%, rgb(11 11 11 / 90%) 48%, rgb(11 11 11 / 12%) 100%),
+    linear-gradient(0deg, rgb(11 11 11 / 14%), rgb(11 11 11 / 14%));
   pointer-events: none;
 }
 
@@ -892,8 +922,8 @@ h2 {
   width: 42% !important;
   left: auto !important;
   object-fit: cover;
-  opacity: .46;
-  filter: saturate(.85) contrast(1.02);
+  opacity: .74;
+  filter: saturate(.96) contrast(1.08) brightness(1.08);
   transition: opacity .4s ease, transform .7s cubic-bezier(.22, 1, .36, 1);
 }
 
@@ -932,7 +962,7 @@ h2 {
 }
 
 .visual-slice-card:hover .detail-card-media {
-  opacity: .68;
+  opacity: .88;
   transform: scale(1.035);
 }
 
@@ -1233,6 +1263,14 @@ h2 {
 
   .sibling-list {
     justify-content: flex-start;
+  }
+
+  .contact-intent-card {
+    min-height: 340px;
+  }
+
+  .contact-intent-content {
+    max-width: 100%;
   }
 
   .visual-slice-card {
