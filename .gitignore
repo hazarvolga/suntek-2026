@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Next.js and Vercel output
+.next/
+out/
+.vercel/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Test and tooling output
+coverage/
+*.tsbuildinfo
+*.log
+
+# Operating system and editor files
+.DS_Store
+.idea/
+.vscode/
